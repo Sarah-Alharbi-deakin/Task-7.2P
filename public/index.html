@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Room Status Board</title>
+</head>
+<body>
+    <h1>Room Status</h1>
+
+    <h2 id="status">Loading...</h2>
+
+    <button onclick="updateStatus('Available')">Available</button>
+    <button onclick="updateStatus('Occupied')">Occupied</button>
+    <button onclick="updateStatus('Cleaning')">Cleaning</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+
+        // Receive real-time updates
+        socket.on("statusUpdateBroadcast", (status) => {
+            document.getElementById("status").innerText = status;
+        });
+
+        // Send status change to server
+        function updateStatus(status) {
+            socket.emit("roomStatusChange", status);
+        }
+    </script>
+</body>
+</html>
